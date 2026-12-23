@@ -20,12 +20,19 @@ type ComponentSpec struct {
 type ConnectionSpec struct {
 	From      string     `json:"from"`                // e.g. "A.out" or "G1.0"
 	To        string     `json:"to"`                  // e.g. "G1.in0" or "G1.2"
-	Waypoints [][2]int32 `json:"waypoints,omitempty"` // optional intermediate grid points [[x,y], ...]
+	Waypoints [][2]int32 `json:"waypoints,omitempty"` // optional A* intermediate guide points [[x,y], ...]
+	Path      [][2]int32 `json:"path,omitempty"`      // exact manual polyline points (bypasses A*)
+}
+
+type RailSpec struct {
+	Source string `json:"source"`      // e.g. "A2.out" or "NA2.out"
+	X      int32  `json:"x"`           // vertical rail X coordinate (snapped to even)
 }
 
 type CircuitSpec struct {
 	Components  []ComponentSpec  `json:"components"`
 	Connections []ConnectionSpec `json:"connections"`
+	Rails       []RailSpec       `json:"rails,omitempty"`
 }
 
 type placedComp struct {
@@ -99,6 +106,7 @@ func Build(spec *CircuitSpec) (*pbs.Circuit, error) {
 		toComp    *placedComp
 		toPin     catalog.PinOffset
 		waypoints [][2]int32
+		path      [][2]int32
 	}
 	conns := make([]resolvedConn, 0, len(spec.Connections))
 	preds := make(map[string][]string)
@@ -118,6 +126,7 @@ func Build(spec *CircuitSpec) (*pbs.Circuit, error) {
 			toComp:    tc,
 			toPin:     tp,
 			waypoints: cn.Waypoints,
+			path:      cn.Path,
 		})
 		preds[tc.spec.Name] = append(preds[tc.spec.Name], fc.spec.Name)
 	}
@@ -262,7 +271,40 @@ func Build(spec *CircuitSpec) (*pbs.Circuit, error) {
 		}
 	}
 
-	// Route each net with A* (honoring optional waypoints) and materialize WIRE + JUNCTION objects
+	// Resolve optional vertical rails keyed by driverKey
+	railX := make(map[driverKey]int32)
+	for _, rs := range spec.Rails {
+		fc, fp, err := resolvePinRef(byName, rs.Source)
+		if err != nil {
+			return nil, fmt.Errorf("rail source %q: %w", rs.Source, err)
+		}
+		railX[driverKey{compName: fc.spec.Name, pin: fp.Pin}] = snapEven(rs.X)
+	}
+
+	// Prepare per-net edge sets and pin maps
+	allNetEdges := make([]map[edge]bool, len(netOrder))
+	allPinAt := make([]map[pt][]endpointRef, len(netOrder))
+	for idx, dk := range netOrder {
+		targets := netTargets[dk]
+		drv := targets[0].fromComp
+		drvPin := targets[0].fromPin
+		startPt := pt{x: drv.x + drvPin.DX, y: drv.y + drvPin.DY}
+		allNetEdges[idx] = make(map[edge]bool)
+		allPinAt[idx] = map[pt][]endpointRef{
+			startPt: {{objIdx: drv.objIdx, pin: drvPin.Pin, isIn: drvPin.IsIn}},
+		}
+		for _, rc := range targets {
+			rcv := rc.toComp
+			rcvPin := rc.toPin
+			endPt := pt{x: rcv.x + rcvPin.DX, y: rcv.y + rcvPin.DY}
+			allPinAt[idx][endPt] = append(allPinAt[idx][endPt], endpointRef{
+				objIdx: rcv.objIdx, pin: rcvPin.Pin, isIn: rcvPin.IsIn,
+			})
+		}
+	}
+
+	// Pass 1: Commit vertical rails and exact manual `path` polylines FIRST (no A*)
+	handledConn := make(map[[2]int]bool)
 	for idx, dk := range netOrder {
 		netID := idx + 1
 		targets := netTargets[dk]
@@ -270,21 +312,97 @@ func Build(spec *CircuitSpec) (*pbs.Circuit, error) {
 		drvPin := targets[0].fromPin
 		startPt := pt{x: drv.x + drvPin.DX, y: drv.y + drvPin.DY}
 
-		netEdges := make(map[edge]bool)
-		pinAt := make(map[pt][]endpointRef)
-		pinAt[startPt] = append(pinAt[startPt], endpointRef{
-			objIdx: drv.objIdx, pin: drvPin.Pin, isIn: drvPin.IsIn,
-		})
+		// Handle vertical rail if declared for this driver
+		if rx, hasRail := railX[dk]; hasRail {
+			// Compute Y span and check if startPt.y collides with any target's Y
+			minY, maxY := startPt.y, startPt.y
+			targetYHit := false
+			for _, rc := range targets {
+				if len(rc.path) > 0 {
+					continue
+				}
+				ty := rc.toComp.y + rc.toPin.DY
+				if ty < minY {
+					minY = ty
+				}
+				if ty > maxY {
+					maxY = ty
+				}
+				if ty == startPt.y {
+					targetYHit = true
+				}
+			}
+			// Avoid 4-way junction if driver enters mid-rail at the exact same Y as a receiver tap
+			entryY := startPt.y
+			if targetYHit && startPt.y > minY && startPt.y < maxY {
+				entryY = startPt.y - gridStep
+				if entryY < minY {
+					minY = entryY
+				}
+			}
+			// Driver -> rail entry
+			if entryY == startPt.y {
+				router.commitExactPolyline(netID, []pt{startPt, {x: rx, y: entryY}}, allNetEdges[idx])
+			} else {
+				jogX := startPt.x + gridStep
+				if jogX >= rx {
+					jogX = rx - gridStep
+				}
+				router.commitExactPolyline(netID, []pt{
+					startPt,
+					{x: jogX, y: startPt.y},
+					{x: jogX, y: entryY},
+					{x: rx, y: entryY},
+				}, allNetEdges[idx])
+			}
+			// Vertical rail spine
+			if minY != maxY {
+				router.commitExactPolyline(netID, []pt{{x: rx, y: minY}, {x: rx, y: maxY}}, allNetEdges[idx])
+			}
+			// Horizontal taps to every non-custom-path receiver
+			for ci, rc := range targets {
+				if len(rc.path) > 0 {
+					continue
+				}
+				endPt := pt{x: rc.toComp.x + rc.toPin.DX, y: rc.toComp.y + rc.toPin.DY}
+				router.commitExactPolyline(netID, []pt{{x: rx, y: endPt.y}, endPt}, allNetEdges[idx])
+				handledConn[[2]int{idx, ci}] = true
+			}
+		}
 
-		for _, rc := range targets {
+		// Handle exact manual `path` connections
+		for ci, rc := range targets {
+			if len(rc.path) == 0 {
+				continue
+			}
+			endPt := pt{x: rc.toComp.x + rc.toPin.DX, y: rc.toComp.y + rc.toPin.DY}
+			stops := make([]pt, 0, len(rc.path)+2)
+			stops = append(stops, startPt)
+			for _, wp := range rc.path {
+				stops = append(stops, pt{x: snapEven(wp[0]), y: snapEven(wp[1])})
+			}
+			stops = append(stops, endPt)
+			router.commitExactPolyline(netID, stops, allNetEdges[idx])
+			handledConn[[2]int{idx, ci}] = true
+		}
+	}
+
+	// Pass 2: Route all remaining connections with obstacle-avoiding A* (honoring optional waypoints)
+	for idx, dk := range netOrder {
+		netID := idx + 1
+		targets := netTargets[dk]
+		drv := targets[0].fromComp
+		drvPin := targets[0].fromPin
+		startPt := pt{x: drv.x + drvPin.DX, y: drv.y + drvPin.DY}
+
+		for ci, rc := range targets {
+			if handledConn[[2]int{idx, ci}] {
+				continue
+			}
 			rcv := rc.toComp
 			rcvPin := rc.toPin
 			endPt := pt{x: rcv.x + rcvPin.DX, y: rcv.y + rcvPin.DY}
-			pinAt[endPt] = append(pinAt[endPt], endpointRef{
-				objIdx: rcv.objIdx, pin: rcvPin.Pin, isIn: rcvPin.IsIn,
-			})
 
-			// Build waypoint sequence: start -> wp[0] -> ... -> end
 			stops := make([]pt, 0, len(rc.waypoints)+2)
 			stops = append(stops, startPt)
 			for _, wp := range rc.waypoints {
@@ -293,16 +411,19 @@ func Build(spec *CircuitSpec) (*pbs.Circuit, error) {
 			stops = append(stops, endPt)
 
 			for s := 0; s+1 < len(stops); s++ {
-				path, err := router.routeSegment(netID, stops[s], stops[s+1], netEdges)
+				path, err := router.routeSegment(netID, stops[s], stops[s+1], allNetEdges[idx])
 				if err != nil {
 					return nil, fmt.Errorf("net %s.%s -> %s.%s: %w",
 						drv.spec.Name, drvPin.Label, rcv.spec.Name, rcvPin.Label, err)
 				}
-				router.commitPath(netID, path, netEdges)
+				router.commitPath(netID, path, allNetEdges[idx])
 			}
 		}
+	}
 
-		materializeNet(c, allocID, netEdges, pinAt, linkObjs)
+	// Pass 3: Materialize WIRE + JUNCTION objects for every net
+	for idx := range netOrder {
+		materializeNet(c, allocID, allNetEdges[idx], allPinAt[idx], linkObjs)
 	}
 
 	return c, nil

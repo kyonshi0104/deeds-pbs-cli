@@ -103,7 +103,18 @@ go build -o deeds-pbs.exe .\cmd\deeds-pbs
 |---|---|---|
 | `from` | 必須 | 出力側（`<name>.<pin>`） |
 | `to` | 必須 | 入力側（`<name>.<pin>`） |
-| `waypoints` | 任意 | 経由させたい座標の配列 `[[x, y], ...]`（区間ごとに A\* で接続） |
+| `waypoints` | 任意 | A\* ルータの経由点 `[[x, y], ...]`（区間ごとに障害物回避接続） |
+| `path` | 任意 | **完全座標指定**の折れ線 `[[x, y], ...]`（A\* を使わずそのまま直線接続） |
+
+### `rails` フィールド（任意・母線モード）
+```json
+"rails": [
+  { "source": "A3.out", "x": 52 },
+  { "source": "A2.out", "x": 56 },
+  { "source": "NA2.out", "x": 60 }
+]
+```
+指定した出力信号を `x` 座標に縦母線（バックボーン）として真っ直ぐ引き、各ゲートへ水平タップで接続します。`rails`・`path` は A\* より先に確定するため、残りの自動配線と安全に混在できます。
 
 ### 主な対応 `type`（`build` 用ピン登録済み）
 - **入力**: `INPUT` (`SWITCH`), `CLOCK`, `PUSHBUTTON`, `RESET`, `CONST0`, `CONST1`, `DIP4`, `DIP8`, `HEX4`, `HEX8`

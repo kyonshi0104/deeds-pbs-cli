@@ -326,6 +326,53 @@ func (r *gridRouter) commitPath(netID int, path []pt, netEdges map[edge]bool) {
 	}
 }
 
+// expandOrthogonal expands a sequence of control points into step-by-step gridStep points.
+// If two consecutive points differ in both X and Y, a horizontal-then-vertical elbow (b.x, a.y) is inserted.
+func expandOrthogonal(stops []pt) []pt {
+	if len(stops) == 0 {
+		return nil
+	}
+	out := []pt{stops[0]}
+	appendLine := func(a, b pt) {
+		cur := a
+		for cur != b {
+			if cur.x < b.x {
+				cur.x += gridStep
+			} else if cur.x > b.x {
+				cur.x -= gridStep
+			} else if cur.y < b.y {
+				cur.y += gridStep
+			} else if cur.y > b.y {
+				cur.y -= gridStep
+			}
+			out = append(out, cur)
+		}
+	}
+	for i := 0; i+1 < len(stops); i++ {
+		a, b := stops[i], stops[i+1]
+		if a == b {
+			continue
+		}
+		if a.x != b.x && a.y != b.y {
+			elbow := pt{x: b.x, y: a.y}
+			appendLine(a, elbow)
+			appendLine(elbow, b)
+		} else {
+			appendLine(a, b)
+		}
+	}
+	return out
+}
+
+// commitExactPolyline commits a user-specified polyline directly without A* search.
+func (r *gridRouter) commitExactPolyline(netID int, stops []pt, netEdges map[edge]bool) {
+	pts := expandOrthogonal(stops)
+	for _, p := range pts {
+		r.expandBoundsFor(p)
+	}
+	r.commitPath(netID, pts, netEdges)
+}
+
 // materializeNet converts a net's grid edges into merged WIRE (0x0380) segments and JUNCTION (0x0390) objects.
 func materializeNet(
 	c *pbs.Circuit,
