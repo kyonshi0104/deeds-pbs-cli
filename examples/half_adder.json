@@ -1,0 +1,18 @@
+{
+  "components": [
+    { "name": "A", "type": "INPUT", "label": "A" },
+    { "name": "B", "type": "INPUT", "label": "B" },
+    { "name": "U_XOR", "type": "XOR2" },
+    { "name": "U_AND", "type": "AND2" },
+    { "name": "S", "type": "OUTPUT", "label": "S" },
+    { "name": "C", "type": "OUTPUT", "label": "C" }
+  ],
+  "connections": [
+    { "from": "A.out", "to": "U_XOR.in0" },
+    { "from": "A.out", "to": "U_AND.in0" },
+    { "from": "B.out", "to": "U_XOR.in1" },
+    { "from": "B.out", "to": "U_AND.in1" },
+    { "from": "U_XOR.out", "to": "S.in" },
+    { "from": "U_AND.out", "to": "C.in" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "components": [
+    { "name": "D0", "type": "INPUT", "label": "D0", "x": 8, "y": 16 },
+    { "name": "D1", "type": "INPUT", "label": "D1", "x": 8, "y": 40 },
+    { "name": "D2", "type": "INPUT", "label": "D2", "x": 8, "y": 64 },
+    { "name": "D3", "type": "INPUT", "label": "D3", "x": 8, "y": 88 },
+    { "name": "S0", "type": "INPUT", "label": "S0", "x": 8, "y": 116 },
+    { "name": "S1", "type": "INPUT", "label": "S1", "x": 8, "y": 140 },
+
+    { "name": "N_S0", "type": "NOT", "x": 44, "y": 116 },
+    { "name": "N_S1", "type": "NOT", "x": 44, "y": 140 },
+
+    { "name": "U_M0", "type": "AND3", "x": 88, "y": 16 },
+    { "name": "U_M1", "type": "AND3", "x": 88, "y": 44 },
+    { "name": "U_M2", "type": "AND3", "x": 88, "y": 72 },
+    { "name": "U_M3", "type": "AND3", "x": 88, "y": 100 },
+
+    { "name": "U_OR", "type": "OR4", "x": 132, "y": 58 },
+    { "name": "Y", "type": "OUTPUT", "label": "Y", "x": 168, "y": 58 }
+  ],
+  "connections": [
+    { "from": "S0.out", "to": "N_S0.in" },
+    { "from": "S1.out", "to": "N_S1.in" },
+
+    { "from": "D0.out", "to": "U_M0.in0" },
+    { "from": "N_S1.out", "to": "U_M0.in1" },
+    { "from": "N_S0.out", "to": "U_M0.in2" },
+
+    { "from": "D1.out", "to": "U_M1.in0" },
+    { "from": "N_S1.out", "to": "U_M1.in1" },
+    { "from": "S0.out", "to": "U_M1.in2" },
+
+    { "from": "D2.out", "to": "U_M2.in0" },
+    { "from": "S1.out", "to": "U_M2.in1" },
+    { "from": "N_S0.out", "to": "U_M2.in2" },
+
+    { "from": "D3.out", "to": "U_M3.in0" },
+    { "from": "S1.out", "to": "U_M3.in1" },
+    { "from": "S0.out", "to": "U_M3.in2" },
+
+    { "from": "U_M0.out", "to": "U_OR.in0" },
+    { "from": "U_M1.out", "to": "U_OR.in1" },
+    { "from": "U_M2.out", "to": "U_OR.in2" },
+    { "from": "U_M3.out", "to": "U_OR.in3" },
+
+    { "from": "U_OR.out", "to": "Y.in" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "components": [
+    { "name": "A", "type": "INPUT", "label": "A" },
+    { "name": "B", "type": "INPUT", "label": "B" },
+    { "name": "Cin", "type": "INPUT", "label": "Cin" },
+    { "name": "U_SUM", "type": "XOR3" },
+    { "name": "U_AB", "type": "AND2" },
+    { "name": "U_BC", "type": "AND2" },
+    { "name": "U_AC", "type": "AND2" },
+    { "name": "U_COUT", "type": "OR3" },
+    { "name": "S", "type": "OUTPUT", "label": "S" },
+    { "name": "Cout", "type": "OUTPUT", "label": "Cout" }
+  ],
+  "connections": [
+    { "from": "A.out", "to": "U_SUM.in0" },
+    { "from": "B.out", "to": "U_SUM.in1" },
+    { "from": "Cin.out", "to": "U_SUM.in2" },
+    { "from": "A.out", "to": "U_AB.in0" },
+    { "from": "B.out", "to": "U_AB.in1" },
+    { "from": "B.out", "to": "U_BC.in0" },
+    { "from": "Cin.out", "to": "U_BC.in1" },
+    { "from": "A.out", "to": "U_AC.in0" },
+    { "from": "Cin.out", "to": "U_AC.in1" },
+    { "from": "U_AB.out", "to": "U_COUT.in0" },
+    { "from": "U_BC.out", "to": "U_COUT.in1" },
+    { "from": "U_AC.out", "to": "U_COUT.in2" },
+    { "from": "U_SUM.out", "to": "S.in" },
+    { "from": "U_COUT.out", "to": "Cout.in" }
+  ]
+}

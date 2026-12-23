@@ -1,0 +1,18 @@
+# Compiled binaries & test outputs
+*.exe
+*.out
+*.test
+/deeds-pbs
+
+# Generated / sample binary circuit files
+*.pbs
+
+# Coursework-derived example files
+examples/ex11_*
+examples/ex12_*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
