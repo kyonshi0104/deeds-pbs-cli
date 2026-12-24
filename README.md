@@ -1,4 +1,4 @@
-# deeds-pbs
+# deeds-pbs-cli
 
 **Deeds-DcS**（Digital Electronics Education and Design Suite）の回路保存ファイル（`.pbs`）を CLI・スクリプト・AI から扱うための **非公式 Go 製 CLI ツール** です。
 
