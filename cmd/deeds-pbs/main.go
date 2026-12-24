@@ -9,12 +9,12 @@ import (
 	"strconv"
 	"strings"
 
-	"deeds-pbs/internal/builder"
-	"deeds-pbs/internal/catalog"
-	"deeds-pbs/internal/netlist"
-	"deeds-pbs/internal/pbs"
-	"deeds-pbs/internal/sim"
-	"deeds-pbs/internal/validate"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/builder"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/catalog"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/netlist"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/pbs"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/sim"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/validate"
 )
 
 func main() {

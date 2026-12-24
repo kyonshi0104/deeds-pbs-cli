@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sort"
 
-	"deeds-pbs/internal/catalog"
-	"deeds-pbs/internal/pbs"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/catalog"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/pbs"
 )
 
 const gridStep int32 = 2

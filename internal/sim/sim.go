@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"sort"
 
-	"deeds-pbs/internal/netlist"
-	"deeds-pbs/internal/pbs"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/netlist"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/pbs"
 )
 
 type TruthRow struct {

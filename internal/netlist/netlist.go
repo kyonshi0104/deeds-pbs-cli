@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sort"
 
-	"deeds-pbs/internal/pbs"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/pbs"
 )
 
 type Terminal struct {

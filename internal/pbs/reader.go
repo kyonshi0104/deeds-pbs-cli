@@ -8,7 +8,7 @@ import (
 	"os"
 	"regexp"
 
-	"deeds-pbs/internal/catalog"
+	"github.com/kyonshi0104/deeds-pbs-cli/internal/catalog"
 )
 
 var versionRe = regexp.MustCompile(`V=\s*([0-9]+\.[0-9]+)`)
