@@ -8,8 +8,7 @@
 *.pbs
 
 # Coursework-derived example files
-examples/ex11_*
-examples/ex12_*
+examples/
 
 # OS / Editor files
 .DS_Store
