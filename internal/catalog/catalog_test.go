@@ -54,3 +54,29 @@ func TestSevenSegPinsAndBBox(t *testing.T) {
 		}
 	}
 }
+
+func TestAllRegisteredPinsOutsideBBox(t *testing.T) {
+	cat := Default()
+	aliases := []string{
+		"DFF", "DNET", "EPET", "ENET", "JKFF", "JKNET", "SR", "SRLATCH", "DLATCH",
+		"MUX2", "MUX4", "MUX16",
+		"DMX2", "DMX4", "DMX8", "DMX16", "DMX32",
+		"DEC32", "HA", "FA",
+	}
+	for _, a := range aliases {
+		id, ok := cat.ResolveAlias(a)
+		if !ok {
+			t.Fatalf("failed to resolve alias %q", a)
+		}
+		pins, ok := PinOffsets(id, 0)
+		if !ok || len(pins) == 0 {
+			t.Fatalf("missing pin layout for %s (0x%04x)", a, id)
+		}
+		bb := BoundingBox(id, 0)
+		for _, p := range pins {
+			if p.DX >= bb.MinX && p.DX <= bb.MaxX && p.DY >= bb.MinY && p.DY <= bb.MaxY {
+				t.Fatalf("%s (0x%04x) pin %s (%d,%d) lies inside bbox %+v", a, id, p.Label, p.DX, p.DY, bb)
+			}
+		}
+	}
+}
