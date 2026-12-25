@@ -1,105 +1,2075 @@
 {
   "0x03a0": [
-    { "pin": 0, "dx": 14, "dy": -4, "is_in": false, "label": "out" }
+    {
+      "pin": 0,
+      "dx": 14,
+      "dy": -4,
+      "is_in": false,
+      "label": "out"
+    }
   ],
   "0x03b0": [
-    { "pin": 0, "dx": 14, "dy": -4, "is_in": false, "label": "out" }
+    {
+      "pin": 0,
+      "dx": 14,
+      "dy": -4,
+      "is_in": false,
+      "label": "out"
+    }
   ],
   "0x03c0": [
-    { "pin": 0, "dx": 8, "dy": -2, "is_in": false, "label": "out" }
+    {
+      "pin": 0,
+      "dx": 8,
+      "dy": -2,
+      "is_in": false,
+      "label": "out"
+    }
   ],
   "0x03d0": [
-    { "pin": 0, "dx": 4, "dy": -6, "is_in": false, "label": "out" }
+    {
+      "pin": 0,
+      "dx": 4,
+      "dy": -6,
+      "is_in": false,
+      "label": "out"
+    }
   ],
   "0x03e0": [
-    { "pin": 1, "dx": -6, "dy": -4, "is_in": true, "label": "in" }
+    {
+      "pin": 1,
+      "dx": -6,
+      "dy": -4,
+      "is_in": true,
+      "label": "in"
+    }
   ],
   "0x0400": [
-    { "pin": 1, "dx": -2, "dy": -8, "is_in": true, "label": "in0" },
-    { "pin": 2, "dx": -2, "dy": -6, "is_in": true, "label": "in1" },
-    { "pin": 3, "dx": -2, "dy": -4, "is_in": true, "label": "in2" },
-    { "pin": 4, "dx": -2, "dy": -2, "is_in": true, "label": "in3" }
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -8,
+      "is_in": true,
+      "label": "in0"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "in1"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -4,
+      "is_in": true,
+      "label": "in2"
+    },
+    {
+      "pin": 4,
+      "dx": -2,
+      "dy": -2,
+      "is_in": true,
+      "label": "in3"
+    }
   ],
   "0x0480": [
-    { "pin": 1, "dx": 6, "dy": -16, "is_in": true, "label": "a" },
-    { "pin": 2, "dx": 8, "dy": -16, "is_in": true, "label": "b" },
-    { "pin": 3, "dx": 6, "dy": 0, "is_in": true, "label": "c" },
-    { "pin": 4, "dx": 4, "dy": 0, "is_in": true, "label": "d" },
-    { "pin": 5, "dx": 2, "dy": 0, "is_in": true, "label": "e" },
-    { "pin": 6, "dx": 4, "dy": -16, "is_in": true, "label": "f" },
-    { "pin": 7, "dx": 2, "dy": -16, "is_in": true, "label": "g" },
-    { "pin": 8, "dx": 8, "dy": 0, "is_in": true, "label": "dp" }
-  ],
-  "0x0ad0": [
-    { "pin": 1, "dx": -2, "dy": -16, "is_in": true, "label": "in0" },
-    { "pin": 2, "dx": -2, "dy": -14, "is_in": true, "label": "in1" },
-    { "pin": 3, "dx": -2, "dy": -12, "is_in": true, "label": "in2" },
-    { "pin": 4, "dx": -2, "dy": -10, "is_in": true, "label": "in3" },
-    { "pin": 5, "dx": -2, "dy": -8, "is_in": true, "label": "in4" },
-    { "pin": 6, "dx": -2, "dy": -6, "is_in": true, "label": "in5" },
-    { "pin": 7, "dx": -2, "dy": -4, "is_in": true, "label": "in6" },
-    { "pin": 8, "dx": -2, "dy": -2, "is_in": true, "label": "in7" }
-  ],
-  "0x0fa0": [
-    { "pin": 0, "dx": 14, "dy": -4, "is_in": false, "label": "out" }
-  ],
-  "0x0fb0": [
-    { "pin": 0, "dx": 14, "dy": -4, "is_in": false, "label": "out" }
-  ],
-  "0x0af0": [
-    { "pin": 0, "dx": 12, "dy": -8, "is_in": false, "label": "out0" },
-    { "pin": 1, "dx": 12, "dy": -6, "is_in": false, "label": "out1" },
-    { "pin": 2, "dx": 12, "dy": -4, "is_in": false, "label": "out2" },
-    { "pin": 3, "dx": 12, "dy": -2, "is_in": false, "label": "out3" }
+    {
+      "pin": 1,
+      "dx": 6,
+      "dy": -16,
+      "is_in": true,
+      "label": "a"
+    },
+    {
+      "pin": 2,
+      "dx": 8,
+      "dy": -16,
+      "is_in": true,
+      "label": "b"
+    },
+    {
+      "pin": 3,
+      "dx": 6,
+      "dy": 0,
+      "is_in": true,
+      "label": "c"
+    },
+    {
+      "pin": 4,
+      "dx": 4,
+      "dy": 0,
+      "is_in": true,
+      "label": "d"
+    },
+    {
+      "pin": 5,
+      "dx": 2,
+      "dy": 0,
+      "is_in": true,
+      "label": "e"
+    },
+    {
+      "pin": 6,
+      "dx": 4,
+      "dy": -16,
+      "is_in": true,
+      "label": "f"
+    },
+    {
+      "pin": 7,
+      "dx": 2,
+      "dy": -16,
+      "is_in": true,
+      "label": "g"
+    },
+    {
+      "pin": 8,
+      "dx": 8,
+      "dy": 0,
+      "is_in": true,
+      "label": "dp"
+    }
   ],
   "0x0ab0": [
-    { "pin": 0, "dx": 12, "dy": -16, "is_in": false, "label": "out0" },
-    { "pin": 1, "dx": 12, "dy": -14, "is_in": false, "label": "out1" },
-    { "pin": 2, "dx": 12, "dy": -12, "is_in": false, "label": "out2" },
-    { "pin": 3, "dx": 12, "dy": -10, "is_in": false, "label": "out3" },
-    { "pin": 4, "dx": 12, "dy": -8, "is_in": false, "label": "out4" },
-    { "pin": 5, "dx": 12, "dy": -6, "is_in": false, "label": "out5" },
-    { "pin": 6, "dx": 12, "dy": -4, "is_in": false, "label": "out6" },
-    { "pin": 7, "dx": 12, "dy": -2, "is_in": false, "label": "out7" }
+    {
+      "pin": 0,
+      "dx": 12,
+      "dy": -16,
+      "is_in": false,
+      "label": "out0"
+    },
+    {
+      "pin": 1,
+      "dx": 12,
+      "dy": -14,
+      "is_in": false,
+      "label": "out1"
+    },
+    {
+      "pin": 2,
+      "dx": 12,
+      "dy": -12,
+      "is_in": false,
+      "label": "out2"
+    },
+    {
+      "pin": 3,
+      "dx": 12,
+      "dy": -10,
+      "is_in": false,
+      "label": "out3"
+    },
+    {
+      "pin": 4,
+      "dx": 12,
+      "dy": -8,
+      "is_in": false,
+      "label": "out4"
+    },
+    {
+      "pin": 5,
+      "dx": 12,
+      "dy": -6,
+      "is_in": false,
+      "label": "out5"
+    },
+    {
+      "pin": 6,
+      "dx": 12,
+      "dy": -4,
+      "is_in": false,
+      "label": "out6"
+    },
+    {
+      "pin": 7,
+      "dx": 12,
+      "dy": -2,
+      "is_in": false,
+      "label": "out7"
+    }
   ],
-  "0x6000": [
-    { "pin": 0, "dx": 12, "dy": -8, "is_in": false, "label": "out0" },
-    { "pin": 1, "dx": 12, "dy": -6, "is_in": false, "label": "out1" },
-    { "pin": 2, "dx": 12, "dy": -4, "is_in": false, "label": "out2" },
-    { "pin": 3, "dx": 12, "dy": -2, "is_in": false, "label": "out3" }
+  "0x0ad0": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -16,
+      "is_in": true,
+      "label": "in0"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -14,
+      "is_in": true,
+      "label": "in1"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -12,
+      "is_in": true,
+      "label": "in2"
+    },
+    {
+      "pin": 4,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "in3"
+    },
+    {
+      "pin": 5,
+      "dx": -2,
+      "dy": -8,
+      "is_in": true,
+      "label": "in4"
+    },
+    {
+      "pin": 6,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "in5"
+    },
+    {
+      "pin": 7,
+      "dx": -2,
+      "dy": -4,
+      "is_in": true,
+      "label": "in6"
+    },
+    {
+      "pin": 8,
+      "dx": -2,
+      "dy": -2,
+      "is_in": true,
+      "label": "in7"
+    }
   ],
-  "0x6020": [
-    { "pin": 0, "dx": 12, "dy": -16, "is_in": false, "label": "out0" },
-    { "pin": 1, "dx": 12, "dy": -14, "is_in": false, "label": "out1" },
-    { "pin": 2, "dx": 12, "dy": -12, "is_in": false, "label": "out2" },
-    { "pin": 3, "dx": 12, "dy": -10, "is_in": false, "label": "out3" },
-    { "pin": 4, "dx": 12, "dy": -8, "is_in": false, "label": "out4" },
-    { "pin": 5, "dx": 12, "dy": -6, "is_in": false, "label": "out5" },
-    { "pin": 6, "dx": 12, "dy": -4, "is_in": false, "label": "out6" },
-    { "pin": 7, "dx": 12, "dy": -2, "is_in": false, "label": "out7" }
+  "0x0af0": [
+    {
+      "pin": 0,
+      "dx": 12,
+      "dy": -8,
+      "is_in": false,
+      "label": "out0"
+    },
+    {
+      "pin": 1,
+      "dx": 12,
+      "dy": -6,
+      "is_in": false,
+      "label": "out1"
+    },
+    {
+      "pin": 2,
+      "dx": 12,
+      "dy": -4,
+      "is_in": false,
+      "label": "out2"
+    },
+    {
+      "pin": 3,
+      "dx": 12,
+      "dy": -2,
+      "is_in": false,
+      "label": "out3"
+    }
+  ],
+  "0x0fa0": [
+    {
+      "pin": 0,
+      "dx": 14,
+      "dy": -4,
+      "is_in": false,
+      "label": "out"
+    }
+  ],
+  "0x0fb0": [
+    {
+      "pin": 0,
+      "dx": 14,
+      "dy": -4,
+      "is_in": false,
+      "label": "out"
+    }
   ],
   "0x1000": [
-    { "pin": 0, "dx": 10, "dy": -4, "is_in": false, "label": "out" },
-    { "pin": 1, "dx": -2, "dy": -4, "is_in": true, "label": "in" }
+    {
+      "pin": 0,
+      "dx": 10,
+      "dy": -4,
+      "is_in": false,
+      "label": "out"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -4,
+      "is_in": true,
+      "label": "in"
+    }
   ],
   "0x1010": [
-    { "pin": 0, "dx": 10, "dy": -4, "is_in": false, "label": "out" },
-    { "pin": 1, "dx": -2, "dy": -4, "is_in": true, "label": "in" }
+    {
+      "pin": 0,
+      "dx": 10,
+      "dy": -4,
+      "is_in": false,
+      "label": "out"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -4,
+      "is_in": true,
+      "label": "in"
+    }
   ],
   "0x1700": [
-    { "pin": 0, "dx": 10, "dy": -4, "is_in": false, "label": "out" },
-    { "pin": 1, "dx": -2, "dy": -4, "is_in": true, "label": "in" },
-    { "pin": 2, "dx": 4, "dy": 0, "is_in": true, "label": "en" }
+    {
+      "pin": 0,
+      "dx": 10,
+      "dy": -4,
+      "is_in": false,
+      "label": "out"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -4,
+      "is_in": true,
+      "label": "in"
+    },
+    {
+      "pin": 2,
+      "dx": 4,
+      "dy": 0,
+      "is_in": true,
+      "label": "en"
+    }
   ],
   "0x1800": [
-    { "pin": 0, "dx": 10, "dy": -4, "is_in": false, "label": "out" },
-    { "pin": 1, "dx": -2, "dy": -4, "is_in": true, "label": "in" },
-    { "pin": 2, "dx": 4, "dy": 0, "is_in": true, "label": "en" }
+    {
+      "pin": 0,
+      "dx": 10,
+      "dy": -4,
+      "is_in": false,
+      "label": "out"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -4,
+      "is_in": true,
+      "label": "in"
+    },
+    {
+      "pin": 2,
+      "dx": 4,
+      "dy": 0,
+      "is_in": true,
+      "label": "en"
+    }
   ],
   "0x1900": [
-    { "pin": 0, "dx": 10, "dy": -6, "is_in": true, "label": "b" },
-    { "pin": 1, "dx": -2, "dy": -6, "is_in": true, "label": "a" },
-    { "pin": 2, "dx": 6, "dy": 0, "is_in": true, "label": "en_ba" },
-    { "pin": 3, "dx": 4, "dy": 0, "is_in": true, "label": "en_ab" }
+    {
+      "pin": 0,
+      "dx": 10,
+      "dy": -6,
+      "is_in": true,
+      "label": "b"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "a"
+    },
+    {
+      "pin": 2,
+      "dx": 6,
+      "dy": 0,
+      "is_in": true,
+      "label": "en_ba"
+    },
+    {
+      "pin": 3,
+      "dx": 4,
+      "dy": 0,
+      "is_in": true,
+      "label": "en_ab"
+    }
+  ],
+  "0x2100": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "ck"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "d"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x2110": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "ck"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "d"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x2120": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "ck"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "d"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -2,
+      "is_in": true,
+      "label": "e"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x2130": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "ck"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "d"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -2,
+      "is_in": true,
+      "label": "e"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x2150": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "ck"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "j"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -2,
+      "is_in": true,
+      "label": "k"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x2160": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "ck"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "j"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -2,
+      "is_in": true,
+      "label": "k"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x2220": [
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "s"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -2,
+      "is_in": true,
+      "label": "r"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x2230": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "en"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "s"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -2,
+      "is_in": true,
+      "label": "r"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x2250": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": true,
+      "label": "en"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "d"
+    },
+    {
+      "pin": 4,
+      "dx": 6,
+      "dy": -14,
+      "is_in": true,
+      "label": "pr"
+    },
+    {
+      "pin": 5,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "cl"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -2,
+      "is_in": false,
+      "label": "qn"
+    }
+  ],
+  "0x4010": [
+    {
+      "pin": 0,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -12,
+      "is_in": true,
+      "label": "i0"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -8,
+      "is_in": true,
+      "label": "i1"
+    },
+    {
+      "pin": 3,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "s0"
+    }
+  ],
+  "0x4020": [
+    {
+      "pin": 0,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -14,
+      "is_in": true,
+      "label": "i0"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -12,
+      "is_in": true,
+      "label": "i1"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "i2"
+    },
+    {
+      "pin": 4,
+      "dx": -2,
+      "dy": -8,
+      "is_in": true,
+      "label": "i3"
+    },
+    {
+      "pin": 5,
+      "dx": 4,
+      "dy": 2,
+      "is_in": true,
+      "label": "s1"
+    },
+    {
+      "pin": 6,
+      "dx": 8,
+      "dy": 2,
+      "is_in": true,
+      "label": "s0"
+    }
+  ],
+  "0x4040": [
+    {
+      "pin": 0,
+      "dx": 16,
+      "dy": -22,
+      "is_in": false,
+      "label": "q"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -38,
+      "is_in": true,
+      "label": "i0"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -36,
+      "is_in": true,
+      "label": "i1"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -34,
+      "is_in": true,
+      "label": "i2"
+    },
+    {
+      "pin": 4,
+      "dx": -2,
+      "dy": -32,
+      "is_in": true,
+      "label": "i3"
+    },
+    {
+      "pin": 5,
+      "dx": -2,
+      "dy": -30,
+      "is_in": true,
+      "label": "i4"
+    },
+    {
+      "pin": 6,
+      "dx": -2,
+      "dy": -28,
+      "is_in": true,
+      "label": "i5"
+    },
+    {
+      "pin": 7,
+      "dx": -2,
+      "dy": -26,
+      "is_in": true,
+      "label": "i6"
+    },
+    {
+      "pin": 8,
+      "dx": -2,
+      "dy": -24,
+      "is_in": true,
+      "label": "i7"
+    },
+    {
+      "pin": 9,
+      "dx": -2,
+      "dy": -22,
+      "is_in": true,
+      "label": "i8"
+    },
+    {
+      "pin": 10,
+      "dx": -2,
+      "dy": -20,
+      "is_in": true,
+      "label": "i9"
+    },
+    {
+      "pin": 11,
+      "dx": -2,
+      "dy": -18,
+      "is_in": true,
+      "label": "i10"
+    },
+    {
+      "pin": 12,
+      "dx": -2,
+      "dy": -16,
+      "is_in": true,
+      "label": "i11"
+    },
+    {
+      "pin": 13,
+      "dx": -2,
+      "dy": -14,
+      "is_in": true,
+      "label": "i12"
+    },
+    {
+      "pin": 14,
+      "dx": -2,
+      "dy": -12,
+      "is_in": true,
+      "label": "i13"
+    },
+    {
+      "pin": 15,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "i14"
+    },
+    {
+      "pin": 16,
+      "dx": -2,
+      "dy": -8,
+      "is_in": true,
+      "label": "i15"
+    },
+    {
+      "pin": 17,
+      "dx": 4,
+      "dy": 2,
+      "is_in": true,
+      "label": "s3"
+    },
+    {
+      "pin": 18,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "s2"
+    },
+    {
+      "pin": 19,
+      "dx": 8,
+      "dy": 2,
+      "is_in": true,
+      "label": "s1"
+    },
+    {
+      "pin": 20,
+      "dx": 10,
+      "dy": 2,
+      "is_in": true,
+      "label": "s0"
+    }
+  ],
+  "0x4110": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "in"
+    },
+    {
+      "pin": 2,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "s0"
+    },
+    {
+      "pin": 3,
+      "dx": 14,
+      "dy": -12,
+      "is_in": false,
+      "label": "q0"
+    },
+    {
+      "pin": 4,
+      "dx": 14,
+      "dy": -8,
+      "is_in": false,
+      "label": "q1"
+    }
+  ],
+  "0x4120": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -10,
+      "is_in": true,
+      "label": "in"
+    },
+    {
+      "pin": 2,
+      "dx": 4,
+      "dy": 2,
+      "is_in": true,
+      "label": "s1"
+    },
+    {
+      "pin": 3,
+      "dx": 8,
+      "dy": 2,
+      "is_in": true,
+      "label": "s0"
+    },
+    {
+      "pin": 4,
+      "dx": 14,
+      "dy": -14,
+      "is_in": false,
+      "label": "q0"
+    },
+    {
+      "pin": 5,
+      "dx": 14,
+      "dy": -12,
+      "is_in": false,
+      "label": "q1"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q2"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -8,
+      "is_in": false,
+      "label": "q3"
+    }
+  ],
+  "0x4130": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -14,
+      "is_in": true,
+      "label": "in"
+    },
+    {
+      "pin": 2,
+      "dx": 4,
+      "dy": 2,
+      "is_in": true,
+      "label": "s2"
+    },
+    {
+      "pin": 3,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "s1"
+    },
+    {
+      "pin": 4,
+      "dx": 8,
+      "dy": 2,
+      "is_in": true,
+      "label": "s0"
+    },
+    {
+      "pin": 5,
+      "dx": 14,
+      "dy": -22,
+      "is_in": false,
+      "label": "q0"
+    },
+    {
+      "pin": 6,
+      "dx": 14,
+      "dy": -20,
+      "is_in": false,
+      "label": "q1"
+    },
+    {
+      "pin": 7,
+      "dx": 14,
+      "dy": -18,
+      "is_in": false,
+      "label": "q2"
+    },
+    {
+      "pin": 8,
+      "dx": 14,
+      "dy": -16,
+      "is_in": false,
+      "label": "q3"
+    },
+    {
+      "pin": 9,
+      "dx": 14,
+      "dy": -14,
+      "is_in": false,
+      "label": "q4"
+    },
+    {
+      "pin": 10,
+      "dx": 14,
+      "dy": -12,
+      "is_in": false,
+      "label": "q5"
+    },
+    {
+      "pin": 11,
+      "dx": 14,
+      "dy": -10,
+      "is_in": false,
+      "label": "q6"
+    },
+    {
+      "pin": 12,
+      "dx": 14,
+      "dy": -8,
+      "is_in": false,
+      "label": "q7"
+    }
+  ],
+  "0x4140": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -22,
+      "is_in": true,
+      "label": "in"
+    },
+    {
+      "pin": 2,
+      "dx": 4,
+      "dy": 2,
+      "is_in": true,
+      "label": "s3"
+    },
+    {
+      "pin": 3,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "s2"
+    },
+    {
+      "pin": 4,
+      "dx": 8,
+      "dy": 2,
+      "is_in": true,
+      "label": "s1"
+    },
+    {
+      "pin": 5,
+      "dx": 10,
+      "dy": 2,
+      "is_in": true,
+      "label": "s0"
+    },
+    {
+      "pin": 6,
+      "dx": 16,
+      "dy": -38,
+      "is_in": false,
+      "label": "q0"
+    },
+    {
+      "pin": 7,
+      "dx": 16,
+      "dy": -36,
+      "is_in": false,
+      "label": "q1"
+    },
+    {
+      "pin": 8,
+      "dx": 16,
+      "dy": -34,
+      "is_in": false,
+      "label": "q2"
+    },
+    {
+      "pin": 9,
+      "dx": 16,
+      "dy": -32,
+      "is_in": false,
+      "label": "q3"
+    },
+    {
+      "pin": 10,
+      "dx": 16,
+      "dy": -30,
+      "is_in": false,
+      "label": "q4"
+    },
+    {
+      "pin": 11,
+      "dx": 16,
+      "dy": -28,
+      "is_in": false,
+      "label": "q5"
+    },
+    {
+      "pin": 12,
+      "dx": 16,
+      "dy": -26,
+      "is_in": false,
+      "label": "q6"
+    },
+    {
+      "pin": 13,
+      "dx": 16,
+      "dy": -24,
+      "is_in": false,
+      "label": "q7"
+    },
+    {
+      "pin": 14,
+      "dx": 16,
+      "dy": -22,
+      "is_in": false,
+      "label": "q8"
+    },
+    {
+      "pin": 15,
+      "dx": 16,
+      "dy": -20,
+      "is_in": false,
+      "label": "q9"
+    },
+    {
+      "pin": 16,
+      "dx": 16,
+      "dy": -18,
+      "is_in": false,
+      "label": "q10"
+    },
+    {
+      "pin": 17,
+      "dx": 16,
+      "dy": -16,
+      "is_in": false,
+      "label": "q11"
+    },
+    {
+      "pin": 18,
+      "dx": 16,
+      "dy": -14,
+      "is_in": false,
+      "label": "q12"
+    },
+    {
+      "pin": 19,
+      "dx": 16,
+      "dy": -12,
+      "is_in": false,
+      "label": "q13"
+    },
+    {
+      "pin": 20,
+      "dx": 16,
+      "dy": -10,
+      "is_in": false,
+      "label": "q14"
+    },
+    {
+      "pin": 21,
+      "dx": 16,
+      "dy": -8,
+      "is_in": false,
+      "label": "q15"
+    }
+  ],
+  "0x4150": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -38,
+      "is_in": true,
+      "label": "in"
+    },
+    {
+      "pin": 2,
+      "dx": 4,
+      "dy": 2,
+      "is_in": true,
+      "label": "s4"
+    },
+    {
+      "pin": 3,
+      "dx": 6,
+      "dy": 2,
+      "is_in": true,
+      "label": "s3"
+    },
+    {
+      "pin": 4,
+      "dx": 8,
+      "dy": 2,
+      "is_in": true,
+      "label": "s2"
+    },
+    {
+      "pin": 5,
+      "dx": 10,
+      "dy": 2,
+      "is_in": true,
+      "label": "s1"
+    },
+    {
+      "pin": 6,
+      "dx": 12,
+      "dy": 2,
+      "is_in": true,
+      "label": "s0"
+    },
+    {
+      "pin": 7,
+      "dx": 18,
+      "dy": -70,
+      "is_in": false,
+      "label": "q0"
+    },
+    {
+      "pin": 8,
+      "dx": 18,
+      "dy": -68,
+      "is_in": false,
+      "label": "q1"
+    },
+    {
+      "pin": 9,
+      "dx": 18,
+      "dy": -66,
+      "is_in": false,
+      "label": "q2"
+    },
+    {
+      "pin": 10,
+      "dx": 18,
+      "dy": -64,
+      "is_in": false,
+      "label": "q3"
+    },
+    {
+      "pin": 11,
+      "dx": 18,
+      "dy": -62,
+      "is_in": false,
+      "label": "q4"
+    },
+    {
+      "pin": 12,
+      "dx": 18,
+      "dy": -60,
+      "is_in": false,
+      "label": "q5"
+    },
+    {
+      "pin": 13,
+      "dx": 18,
+      "dy": -58,
+      "is_in": false,
+      "label": "q6"
+    },
+    {
+      "pin": 14,
+      "dx": 18,
+      "dy": -56,
+      "is_in": false,
+      "label": "q7"
+    },
+    {
+      "pin": 15,
+      "dx": 18,
+      "dy": -54,
+      "is_in": false,
+      "label": "q8"
+    },
+    {
+      "pin": 16,
+      "dx": 18,
+      "dy": -52,
+      "is_in": false,
+      "label": "q9"
+    },
+    {
+      "pin": 17,
+      "dx": 18,
+      "dy": -50,
+      "is_in": false,
+      "label": "q10"
+    },
+    {
+      "pin": 18,
+      "dx": 18,
+      "dy": -48,
+      "is_in": false,
+      "label": "q11"
+    },
+    {
+      "pin": 19,
+      "dx": 18,
+      "dy": -46,
+      "is_in": false,
+      "label": "q12"
+    },
+    {
+      "pin": 20,
+      "dx": 18,
+      "dy": -44,
+      "is_in": false,
+      "label": "q13"
+    },
+    {
+      "pin": 21,
+      "dx": 18,
+      "dy": -42,
+      "is_in": false,
+      "label": "q14"
+    },
+    {
+      "pin": 22,
+      "dx": 18,
+      "dy": -40,
+      "is_in": false,
+      "label": "q15"
+    },
+    {
+      "pin": 23,
+      "dx": 18,
+      "dy": -38,
+      "is_in": false,
+      "label": "q16"
+    },
+    {
+      "pin": 24,
+      "dx": 18,
+      "dy": -36,
+      "is_in": false,
+      "label": "q17"
+    },
+    {
+      "pin": 25,
+      "dx": 18,
+      "dy": -34,
+      "is_in": false,
+      "label": "q18"
+    },
+    {
+      "pin": 26,
+      "dx": 18,
+      "dy": -32,
+      "is_in": false,
+      "label": "q19"
+    },
+    {
+      "pin": 27,
+      "dx": 18,
+      "dy": -30,
+      "is_in": false,
+      "label": "q20"
+    },
+    {
+      "pin": 28,
+      "dx": 18,
+      "dy": -28,
+      "is_in": false,
+      "label": "q21"
+    },
+    {
+      "pin": 29,
+      "dx": 18,
+      "dy": -26,
+      "is_in": false,
+      "label": "q22"
+    },
+    {
+      "pin": 30,
+      "dx": 18,
+      "dy": -24,
+      "is_in": false,
+      "label": "q23"
+    },
+    {
+      "pin": 31,
+      "dx": 18,
+      "dy": -22,
+      "is_in": false,
+      "label": "q24"
+    },
+    {
+      "pin": 32,
+      "dx": 18,
+      "dy": -20,
+      "is_in": false,
+      "label": "q25"
+    },
+    {
+      "pin": 33,
+      "dx": 18,
+      "dy": -18,
+      "is_in": false,
+      "label": "q26"
+    },
+    {
+      "pin": 34,
+      "dx": 18,
+      "dy": -16,
+      "is_in": false,
+      "label": "q27"
+    },
+    {
+      "pin": 35,
+      "dx": 18,
+      "dy": -14,
+      "is_in": false,
+      "label": "q28"
+    },
+    {
+      "pin": 36,
+      "dx": 18,
+      "dy": -12,
+      "is_in": false,
+      "label": "q29"
+    },
+    {
+      "pin": 37,
+      "dx": 18,
+      "dy": -10,
+      "is_in": false,
+      "label": "q30"
+    },
+    {
+      "pin": 38,
+      "dx": 18,
+      "dy": -8,
+      "is_in": false,
+      "label": "q31"
+    }
+  ],
+  "0x4250": [
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -40,
+      "is_in": true,
+      "label": "a0"
+    },
+    {
+      "pin": 2,
+      "dx": -2,
+      "dy": -38,
+      "is_in": true,
+      "label": "a1"
+    },
+    {
+      "pin": 3,
+      "dx": -2,
+      "dy": -36,
+      "is_in": true,
+      "label": "a2"
+    },
+    {
+      "pin": 4,
+      "dx": -2,
+      "dy": -34,
+      "is_in": true,
+      "label": "a3"
+    },
+    {
+      "pin": 5,
+      "dx": -2,
+      "dy": -32,
+      "is_in": true,
+      "label": "a4"
+    },
+    {
+      "pin": 6,
+      "dx": 8,
+      "dy": 2,
+      "is_in": true,
+      "label": "en"
+    },
+    {
+      "pin": 7,
+      "dx": 18,
+      "dy": -70,
+      "is_in": false,
+      "label": "y0"
+    },
+    {
+      "pin": 8,
+      "dx": 18,
+      "dy": -68,
+      "is_in": false,
+      "label": "y1"
+    },
+    {
+      "pin": 9,
+      "dx": 18,
+      "dy": -66,
+      "is_in": false,
+      "label": "y2"
+    },
+    {
+      "pin": 10,
+      "dx": 18,
+      "dy": -64,
+      "is_in": false,
+      "label": "y3"
+    },
+    {
+      "pin": 11,
+      "dx": 18,
+      "dy": -62,
+      "is_in": false,
+      "label": "y4"
+    },
+    {
+      "pin": 12,
+      "dx": 18,
+      "dy": -60,
+      "is_in": false,
+      "label": "y5"
+    },
+    {
+      "pin": 13,
+      "dx": 18,
+      "dy": -58,
+      "is_in": false,
+      "label": "y6"
+    },
+    {
+      "pin": 14,
+      "dx": 18,
+      "dy": -56,
+      "is_in": false,
+      "label": "y7"
+    },
+    {
+      "pin": 15,
+      "dx": 18,
+      "dy": -54,
+      "is_in": false,
+      "label": "y8"
+    },
+    {
+      "pin": 16,
+      "dx": 18,
+      "dy": -52,
+      "is_in": false,
+      "label": "y9"
+    },
+    {
+      "pin": 17,
+      "dx": 18,
+      "dy": -50,
+      "is_in": false,
+      "label": "y10"
+    },
+    {
+      "pin": 18,
+      "dx": 18,
+      "dy": -48,
+      "is_in": false,
+      "label": "y11"
+    },
+    {
+      "pin": 19,
+      "dx": 18,
+      "dy": -46,
+      "is_in": false,
+      "label": "y12"
+    },
+    {
+      "pin": 20,
+      "dx": 18,
+      "dy": -44,
+      "is_in": false,
+      "label": "y13"
+    },
+    {
+      "pin": 21,
+      "dx": 18,
+      "dy": -42,
+      "is_in": false,
+      "label": "y14"
+    },
+    {
+      "pin": 22,
+      "dx": 18,
+      "dy": -40,
+      "is_in": false,
+      "label": "y15"
+    },
+    {
+      "pin": 23,
+      "dx": 18,
+      "dy": -38,
+      "is_in": false,
+      "label": "y16"
+    },
+    {
+      "pin": 24,
+      "dx": 18,
+      "dy": -36,
+      "is_in": false,
+      "label": "y17"
+    },
+    {
+      "pin": 25,
+      "dx": 18,
+      "dy": -34,
+      "is_in": false,
+      "label": "y18"
+    },
+    {
+      "pin": 26,
+      "dx": 18,
+      "dy": -32,
+      "is_in": false,
+      "label": "y19"
+    },
+    {
+      "pin": 27,
+      "dx": 18,
+      "dy": -30,
+      "is_in": false,
+      "label": "y20"
+    },
+    {
+      "pin": 28,
+      "dx": 18,
+      "dy": -28,
+      "is_in": false,
+      "label": "y21"
+    },
+    {
+      "pin": 29,
+      "dx": 18,
+      "dy": -26,
+      "is_in": false,
+      "label": "y22"
+    },
+    {
+      "pin": 30,
+      "dx": 18,
+      "dy": -24,
+      "is_in": false,
+      "label": "y23"
+    },
+    {
+      "pin": 31,
+      "dx": 18,
+      "dy": -22,
+      "is_in": false,
+      "label": "y24"
+    },
+    {
+      "pin": 32,
+      "dx": 18,
+      "dy": -20,
+      "is_in": false,
+      "label": "y25"
+    },
+    {
+      "pin": 33,
+      "dx": 18,
+      "dy": -18,
+      "is_in": false,
+      "label": "y26"
+    },
+    {
+      "pin": 34,
+      "dx": 18,
+      "dy": -16,
+      "is_in": false,
+      "label": "y27"
+    },
+    {
+      "pin": 35,
+      "dx": 18,
+      "dy": -14,
+      "is_in": false,
+      "label": "y28"
+    },
+    {
+      "pin": 36,
+      "dx": 18,
+      "dy": -12,
+      "is_in": false,
+      "label": "y29"
+    },
+    {
+      "pin": 37,
+      "dx": 18,
+      "dy": -10,
+      "is_in": false,
+      "label": "y30"
+    },
+    {
+      "pin": 38,
+      "dx": 18,
+      "dy": -8,
+      "is_in": false,
+      "label": "y31"
+    }
+  ],
+  "0x46e0": [
+    {
+      "pin": 0,
+      "dx": -2,
+      "dy": -6,
+      "is_in": false,
+      "label": "co"
+    },
+    {
+      "pin": 1,
+      "dx": 4,
+      "dy": -14,
+      "is_in": true,
+      "label": "a"
+    },
+    {
+      "pin": 2,
+      "dx": 12,
+      "dy": -14,
+      "is_in": true,
+      "label": "b"
+    },
+    {
+      "pin": 3,
+      "dx": 8,
+      "dy": 2,
+      "is_in": false,
+      "label": "s"
+    }
+  ],
+  "0x46f0": [
+    {
+      "pin": 0,
+      "dx": 18,
+      "dy": -6,
+      "is_in": true,
+      "label": "ci"
+    },
+    {
+      "pin": 1,
+      "dx": -2,
+      "dy": -6,
+      "is_in": false,
+      "label": "co"
+    },
+    {
+      "pin": 2,
+      "dx": 4,
+      "dy": -14,
+      "is_in": true,
+      "label": "a"
+    },
+    {
+      "pin": 3,
+      "dx": 12,
+      "dy": -14,
+      "is_in": true,
+      "label": "b"
+    },
+    {
+      "pin": 4,
+      "dx": 8,
+      "dy": 2,
+      "is_in": false,
+      "label": "s"
+    }
+  ],
+  "0x6000": [
+    {
+      "pin": 0,
+      "dx": 12,
+      "dy": -8,
+      "is_in": false,
+      "label": "out0"
+    },
+    {
+      "pin": 1,
+      "dx": 12,
+      "dy": -6,
+      "is_in": false,
+      "label": "out1"
+    },
+    {
+      "pin": 2,
+      "dx": 12,
+      "dy": -4,
+      "is_in": false,
+      "label": "out2"
+    },
+    {
+      "pin": 3,
+      "dx": 12,
+      "dy": -2,
+      "is_in": false,
+      "label": "out3"
+    }
+  ],
+  "0x6020": [
+    {
+      "pin": 0,
+      "dx": 12,
+      "dy": -16,
+      "is_in": false,
+      "label": "out0"
+    },
+    {
+      "pin": 1,
+      "dx": 12,
+      "dy": -14,
+      "is_in": false,
+      "label": "out1"
+    },
+    {
+      "pin": 2,
+      "dx": 12,
+      "dy": -12,
+      "is_in": false,
+      "label": "out2"
+    },
+    {
+      "pin": 3,
+      "dx": 12,
+      "dy": -10,
+      "is_in": false,
+      "label": "out3"
+    },
+    {
+      "pin": 4,
+      "dx": 12,
+      "dy": -8,
+      "is_in": false,
+      "label": "out4"
+    },
+    {
+      "pin": 5,
+      "dx": 12,
+      "dy": -6,
+      "is_in": false,
+      "label": "out5"
+    },
+    {
+      "pin": 6,
+      "dx": 12,
+      "dy": -4,
+      "is_in": false,
+      "label": "out6"
+    },
+    {
+      "pin": 7,
+      "dx": 12,
+      "dy": -2,
+      "is_in": false,
+      "label": "out7"
+    }
   ]
 }

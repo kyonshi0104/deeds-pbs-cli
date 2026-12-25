@@ -145,6 +145,42 @@ func Default() *Catalog {
 		"SPLIT":      0x0cc0,
 		"CONST0":     0x03d0,
 		"CONST1":     0x03c0,
+		"DPET":       0x2100,
+		"D_PET":      0x2100,
+		"DFF":        0x2100,
+		"DNET":       0x2110,
+		"D_NET":      0x2110,
+		"EPET":       0x2120,
+		"E_PET":      0x2120,
+		"ENET":       0x2130,
+		"E_NET":      0x2130,
+		"JKPET":      0x2150,
+		"JK_PET":     0x2150,
+		"JKFF":       0x2150,
+		"JKNET":      0x2160,
+		"JK_NET":     0x2160,
+		"SR":         0x2220,
+		"SRFF":       0x2220,
+		"SRLATCH":    0x2230,
+		"SR_LATCH":   0x2230,
+		"DLATCH":     0x2250,
+		"D_LATCH":    0x2250,
+		"MUX2":       0x4010,
+		"MUX4":       0x4020,
+		"MUX16":      0x4040,
+		"DMX2":       0x4110,
+		"DEMUX2":     0x4110,
+		"DMX4":       0x4120,
+		"DEMUX4":     0x4120,
+		"DMX8":       0x4130,
+		"DEMUX8":     0x4130,
+		"DMX16":      0x4140,
+		"DEMUX16":    0x4140,
+		"DMX32":      0x4150,
+		"DEMUX32":    0x4150,
+		"DEC32":      0x4250,
+		"HA":         0x46e0,
+		"FA":         0x46f0,
 	}
 	for k, v := range shortAliases {
 		c.byAlias[k] = v
@@ -226,6 +262,28 @@ func BoundingBox(typeID uint16, orient uint32) Rect {
 	case typeID == 0x0ad0:
 		// Dual Hex Display 8-bit (pins at dx=-2, dy=-16..-2)
 		base = Rect{MinX: 0, MinY: -18, MaxX: 10, MaxY: 0}
+	case typeID >= 0x2100 && typeID <= 0x2250:
+		// Flip-Flops & Latches (left pins -2, right pins +14, top -14, bottom +2)
+		base = Rect{MinX: 0, MinY: -12, MaxX: 12, MaxY: 0}
+	case typeID == 0x46e0 || typeID == 0x46f0:
+		// Half Adder / Full Adder (left Co -2, right Ci +18, top A/B -14, bottom S +2)
+		base = Rect{MinX: 0, MinY: -12, MaxX: 16, MaxY: 0}
+	case (typeID >= 0x4010 && typeID <= 0x4250):
+		// MUX / DEMUX / Decoders (left pins -2, right pins maxX, bottom select/en +2)
+		if pins, ok := PinOffsets(typeID, 0); ok && len(pins) > 0 {
+			maxX, minY := pins[0].DX, pins[0].DY
+			for _, p := range pins[1:] {
+				if p.DX > maxX {
+					maxX = p.DX
+				}
+				if p.DY < minY {
+					minY = p.DY
+				}
+			}
+			base = Rect{MinX: 0, MinY: minY - 2, MaxX: maxX - 2, MaxY: 0}
+		} else {
+			base = Rect{MinX: 0, MinY: -14, MaxX: 12, MaxY: 0}
+		}
 	case typeID == 0x03c0 || typeID == 0x03d0:
 		// Constants '0' / '1'
 		base = Rect{MinX: -2, MinY: -4, MaxX: 6, MaxY: 2}
