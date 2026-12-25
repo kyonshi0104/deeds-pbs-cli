@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"runtime/debug"
 	"sort"
 	"strconv"
 	"strings"
@@ -17,13 +18,19 @@ import (
 	"github.com/kyonshi0104/deeds-pbs-cli/internal/validate"
 )
 
+// Set via -ldflags "-X main.version=v0.1.0 -X main.commit=abc1234"
+var (
+	version = "dev"
+	commit  = ""
+)
+
 func main() {
 	if len(os.Args) < 2 {
 		usage()
 		os.Exit(1)
 	}
 	cmd := os.Args[1]
-	args := reorderFlags(os.Args[2:])
+	args := os.Args[2:]
 
 	var err error
 	switch cmd {
@@ -43,6 +50,9 @@ func main() {
 		err = cmdCatalog(args)
 	case "extract-pins":
 		err = cmdExtractPins(args)
+	case "version", "-v", "--version":
+		printVersion()
+		return
 	case "-h", "--help", "help":
 		usage()
 		return
@@ -58,26 +68,61 @@ func main() {
 	}
 }
 
-// reorderFlags moves flags before positional args so Go's flag.FlagSet accepts both
-// `cmd -o out in` and `cmd in -o out`.
-func reorderFlags(args []string) []string {
+func printVersion() {
+	v := version
+	c := commit
+	if bi, ok := debug.ReadBuildInfo(); ok {
+		if v == "dev" && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
+			v = bi.Main.Version
+		}
+		if c == "" {
+			for _, s := range bi.Settings {
+				if s.Key == "vcs.revision" && len(s.Value) >= 7 {
+					c = s.Value[:7]
+					break
+				}
+			}
+		}
+	}
+	if c != "" {
+		fmt.Printf("deeds-pbs %s (%s)\n", v, c)
+	} else {
+		fmt.Printf("deeds-pbs %s\n", v)
+	}
+}
+
+// parseFlagsAnyOrder inspects fs's registered flags so flags can appear before or after positional args
+// without hardcoding flag names.
+func parseFlagsAnyOrder(fs *flag.FlagSet, args []string) error {
 	var flags, pos []string
 	for i := 0; i < len(args); i++ {
 		a := args[i]
+		if a == "--" {
+			pos = append(pos, args[i+1:]...)
+			break
+		}
 		if strings.HasPrefix(a, "-") && a != "-" {
 			flags = append(flags, a)
-			// Flags that take a value (when not using -flag=val and not known booleans)
-			if !strings.Contains(a, "=") && a != "--json" && a != "-json" && a != "--truth-table" && a != "-truth-table" && a != "--pins-info" && a != "-pins-info" && a != "-h" && a != "--help" {
-				if i+1 < len(args) {
-					i++
-					flags = append(flags, args[i])
+			if strings.Contains(a, "=") {
+				continue
+			}
+			name := strings.TrimLeft(a, "-")
+			f := fs.Lookup(name)
+			isBool := false
+			if f != nil {
+				if bf, ok := f.Value.(interface{ IsBoolFlag() bool }); ok && bf.IsBoolFlag() {
+					isBool = true
 				}
+			}
+			if !isBool && i+1 < len(args) {
+				i++
+				flags = append(flags, args[i])
 			}
 		} else {
 			pos = append(pos, a)
 		}
 	}
-	return append(flags, pos...)
+	return fs.Parse(append(flags, pos...))
 }
 
 func usage() {
@@ -87,21 +132,22 @@ Usage:
   deeds-pbs <command> [flags] [args]
 
 Commands:
-  inspect   <file.pbs> [--json]                  Show circuit components and extracted netlist
-  dump      <file.pbs> [-o out.json]             Dump lossless Raw JSON representation
-  pack      <raw.json> -o <out.pbs>              Pack Raw JSON back into binary .pbs
-  build        <spec.json> -o <out.pbs> [--pins p.json] Build a new .pbs from a high-level netlist JSON
-  extract-pins <wired.pbs> [-o pins.json]               Extract pin numbers & (dx,dy) offsets from wired .pbs
-  validate     <file.pbs> [--json]                      Check bidirectional links and wire integrity
-  sim       <file.pbs> [--truth-table | --in A=0,B=1]  Simulate combinational circuit
+  inspect      <file.pbs> [--json]                       Show circuit components and extracted netlist
+  dump         <file.pbs> [-o out.json]                  Dump lossless Raw JSON representation
+  pack         <raw.json> -o <out.pbs>                   Pack Raw JSON back into binary .pbs
+  build        <spec.json> -o <out.pbs> [--pins p.json]  Build a new .pbs from a high-level netlist JSON
+  extract-pins <wired.pbs> [-o pins.json]                Extract pin numbers & (dx,dy) offsets from wired .pbs
+  validate     <file.pbs> [--json]                       Check bidirectional links and wire integrity
+  sim          <file.pbs> [--truth-table | --in A=0,B=1] Simulate combinational circuit
   catalog      [--category <cat>] [--pins-info] [--json] List known component type IDs (or pin/bbox info)
+  version                                                Print CLI version and VCS revision
 `)
 }
 
 func cmdInspect(args []string) error {
 	fs := flag.NewFlagSet("inspect", flag.ContinueOnError)
 	asJSON := fs.Bool("json", false, "output as JSON")
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnyOrder(fs, args); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 {
@@ -145,7 +191,7 @@ func cmdInspect(args []string) error {
 func cmdDump(args []string) error {
 	fs := flag.NewFlagSet("dump", flag.ContinueOnError)
 	outPath := fs.String("o", "", "output JSON path (default stdout)")
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnyOrder(fs, args); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 {
@@ -169,7 +215,7 @@ func cmdDump(args []string) error {
 func cmdPack(args []string) error {
 	fs := flag.NewFlagSet("pack", flag.ContinueOnError)
 	outPath := fs.String("o", "", "output .pbs path")
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnyOrder(fs, args); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 || *outPath == "" {
@@ -194,7 +240,7 @@ func cmdBuild(args []string) error {
 	fs := flag.NewFlagSet("build", flag.ContinueOnError)
 	outPath := fs.String("o", "", "output .pbs path")
 	pinsPath := fs.String("pins", "", "optional extra pins.json to merge")
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnyOrder(fs, args); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 || *outPath == "" {
@@ -238,7 +284,7 @@ func cmdBuild(args []string) error {
 func cmdValidate(args []string) error {
 	fs := flag.NewFlagSet("validate", flag.ContinueOnError)
 	asJSON := fs.Bool("json", false, "output as JSON")
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnyOrder(fs, args); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 {
@@ -269,7 +315,7 @@ func cmdSim(args []string) error {
 	tt := fs.Bool("truth-table", false, "print full truth table")
 	inStr := fs.String("in", "", "comma-separated inputs, e.g. A=0,B=1")
 	asJSON := fs.Bool("json", false, "output as JSON")
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnyOrder(fs, args); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 {
@@ -343,7 +389,7 @@ func cmdCatalog(args []string) error {
 	catFilter := fs.String("category", "", "filter by category (gate, input, output, comb, arith, ff, wiring)")
 	pinsInfo := fs.Bool("pins-info", false, "show registered pin layouts and bounding boxes")
 	asJSON := fs.Bool("json", false, "output as JSON")
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnyOrder(fs, args); err != nil {
 		return err
 	}
 	cat := catalog.Default()
@@ -405,7 +451,7 @@ func cmdCatalog(args []string) error {
 func cmdExtractPins(args []string) error {
 	fs := flag.NewFlagSet("extract-pins", flag.ContinueOnError)
 	outPath := fs.String("o", "", "write extracted pins JSON to file (default stdout)")
-	if err := fs.Parse(args); err != nil {
+	if err := parseFlagsAnyOrder(fs, args); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 {
@@ -415,68 +461,7 @@ func cmdExtractPins(args []string) error {
 	if err != nil {
 		return err
 	}
-	byID := c.ByID()
-	extracted := make(map[string]map[int32]catalog.PinOffset)
-
-	for _, o := range c.Objects {
-		if o.TypeID == pbs.TypeWire || o.TypeID == pbs.TypeJunction || o.TypeID == pbs.TypeBusWire {
-			continue
-		}
-		if len(o.Pins) == 0 {
-			continue
-		}
-		key := fmt.Sprintf("0x%04x", o.TypeID)
-		if extracted[key] == nil {
-			extracted[key] = make(map[int32]catalog.PinOffset)
-		}
-		for _, p := range o.Pins {
-			remote, ok := byID[p.RemoteID]
-			if !ok {
-				continue
-			}
-			if remote.TypeID != pbs.TypeWire && remote.TypeID != pbs.TypeBusWire {
-				continue
-			}
-			var wx, wy int32
-			if p.RemotePin == 1 {
-				wx, wy = remote.X1, remote.Y1
-			} else {
-				wx, wy = remote.X2, remote.Y2
-			}
-			dx, dy := catalog.UnrotateOffset(wx-o.X1, wy-o.Y1, o.Orient)
-			// Check reverse pointer on wire to detect Flags == 0x04 (input pin)
-			isIn := false
-			for _, rp := range remote.Pins {
-				if rp.RemoteID == o.ID && int32(rp.RemotePin) == p.LocalPin {
-					isIn = (rp.Flags & 0x04) != 0
-					break
-				}
-			}
-			lbl := fmt.Sprintf("pin%d", p.LocalPin)
-			if !isIn && p.LocalPin == 0 {
-				lbl = "out"
-			}
-			extracted[key][p.LocalPin] = catalog.PinOffset{
-				Pin:   p.LocalPin,
-				DX:    dx,
-				DY:    dy,
-				IsIn:  isIn,
-				IsBus: remote.TypeID == pbs.TypeBusWire,
-				Label: lbl,
-			}
-		}
-	}
-
-	result := make(map[string][]catalog.PinOffset, len(extracted))
-	for k, pmap := range extracted {
-		list := make([]catalog.PinOffset, 0, len(pmap))
-		for _, po := range pmap {
-			list = append(list, po)
-		}
-		sort.Slice(list, func(i, j int) bool { return list[i].Pin < list[j].Pin })
-		result[k] = list
-	}
-
+	result := pbs.ExtractPins(c)
 	b, err := json.MarshalIndent(result, "", "  ")
 	if err != nil {
 		return err
